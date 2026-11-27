@@ -23,13 +23,19 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="noise relative min-h-dvh overflow-x-clip">
+      <a
+        href="#main"
+        className="sr-only fixed top-4 left-4 z-[110] rounded-full bg-fg px-4 py-2 text-sm font-semibold text-bg focus:not-sr-only"
+      >
+        Skip to content
+      </a>
       <Preloader name={brand} />
       <SmoothScroll />
       <ScrollProgress />
       <CursorGlow />
       <Cursor />
       <Navbar brand={brand} mark={initials(profile.name)} palette={palette} />
-      <main className="relative z-10">{children}</main>
+      <main id="main" className="relative z-10">{children}</main>
       <Footer name={profile.name} />
     </div>
   );

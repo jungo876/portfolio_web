@@ -61,7 +61,7 @@ export function ProfileEditor({ value: p, onChange, uploads }: EditorProps<"prof
           uploads={uploads}
           accept="application/pdf"
           preview="none"
-          hint="Upload a PDF or paste a Google Drive link"
+          hint="Recruiters look for this first. Adds a Résumé button to the navbar."
         />
         <TextField label="Email" type="email" value={p.email} onChange={(v) => set("email", v)} placeholder="you@example.com" />
       </Card>

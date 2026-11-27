@@ -118,7 +118,7 @@ export const seedContent: Content = {
       year: "2024",
       status: "completed",
       featured: false,
-      highlights: [],
+      highlights: ["500+ students onboarded in the first month", "Verified college-email sign-in"],
     },
   ],
   skills: [

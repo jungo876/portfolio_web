@@ -32,6 +32,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-accent={settings.accent}
+      // The intro script sets data-intro on <html> before React hydrates.
+      suppressHydrationWarning
       className={`${inter.variable} ${grotesk.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-dvh bg-bg font-sans text-fg antialiased">{children}</body>

@@ -89,6 +89,13 @@ body {
   color: var(--fg);
 }
 
+/* Visible focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 ::selection {
   background: rgb(var(--accent) / 0.35);
   color: white;
@@ -181,6 +188,9 @@ body {
   .field::placeholder {
     color: rgb(139 144 163 / 0.6);
   }
+  .field:focus-visible {
+    outline: none;
+  }
   .field:focus {
     border-color: rgb(var(--accent) / 0.7);
     background: rgb(255 255 255 / 0.05);
@@ -215,25 +225,25 @@ html.has-cursor [contenteditable="true"] {
   display: none;
 }
 .preloader {
-  animation: pl-exit 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.55s forwards;
+  animation: pl-exit 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
 }
 .preloader-count {
   counter-reset: pct var(--pct);
-  animation: pl-count 1.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: pl-count 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 .preloader-count::after {
   content: counter(pct);
 }
 .preloader-bar {
   transform: scaleX(0);
-  animation: pl-fill 1.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: pl-fill 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 .preloader-scan {
   animation: pl-scan 1.2s linear infinite;
 }
 .preloader-name {
   transform: translateY(105%);
-  animation: pl-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  animation: pl-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
 }
 .preloader-line {
   opacity: 0;

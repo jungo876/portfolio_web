@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { getContent } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import { visibleSections } from "@/lib/sections";
 import type { SectionId } from "@/lib/site";
 import type { Content } from "@/lib/schema";
@@ -25,9 +26,30 @@ export default async function HomePage() {
   const content = await getContent();
   const sections = visibleSections(content);
   const roles = content.profile.roles.length ? content.profile.roles : ["Developer"];
+  const { profile } = content;
+
+  // Structured data so search engines understand who this page is about.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.roles[0],
+    description: profile.tagline,
+    url: siteUrl(),
+    ...(profile.email && { email: `mailto:${profile.email}` }),
+    ...(profile.avatar && { image: profile.avatar }),
+    ...(profile.location && { address: { "@type": "PostalAddress", addressLocality: profile.location } }),
+    alumniOf: content.education.map((e) => ({ "@type": "EducationalOrganization", name: e.institution })),
+    knowsAbout: content.skills.flatMap((g) => g.skills).slice(0, 30),
+    sameAs: content.socials.filter((s) => /^https?:/.test(s.url)).map((s) => s.url),
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Hero content={content} />
 
       <div className="relative z-10 -mx-[5%] w-[110%] -rotate-2 border-y border-line bg-surface/90 py-5 backdrop-blur">

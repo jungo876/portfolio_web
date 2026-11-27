@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText, GraduationCap, MapPin } from "lucide-react";
 import type { Content } from "@/lib/schema";
 import { HeroCanvas } from "../hero-canvas";
 import { HeroStage, Magnetic, MaskLine, SplitText, Tilt } from "../motion";
@@ -9,6 +9,7 @@ import { Typewriter } from "../typewriter";
 export function Hero({ content }: { content: Content }) {
   const { profile, socials, education, projects } = content;
   const edu = education.find((e) => e.current) ?? education[0];
+  const gradYear = edu?.end?.slice(0, 4);
   const [firstName, ...rest] = profile.name.trim().split(/\s+/);
   const lastName = rest.join(" ");
 
@@ -74,6 +75,27 @@ export function Hero({ content }: { content: Content }) {
           <Reveal intro delay={0.6}>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted">{profile.tagline}</p>
           </Reveal>
+
+          {edu && (
+            <Reveal intro delay={0.65}>
+              <p className="mt-5 flex max-w-xl flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg/80">
+                <span className="flex items-start gap-2">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-accent" />
+                  <span>
+                    {[edu.degree, edu.field].filter(Boolean).join(" ")}
+                    {edu.institution && <span className="text-muted"> @ </span>}
+                    {edu.institution}
+                  </span>
+                </span>
+                {gradYear && (
+                  <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[11px] text-accent">
+                    {edu.current ? "Class of " : "Graduated "}
+                    {gradYear}
+                  </span>
+                )}
+              </p>
+            </Reveal>
+          )}
 
           <Reveal intro delay={0.7} className="mt-9 flex flex-wrap items-center gap-3">
             <Magnetic>

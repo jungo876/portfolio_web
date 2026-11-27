@@ -41,7 +41,7 @@ export function Preloader({ name }: { name: string }) {
           </div>
           <ul className="mt-6 space-y-1 font-mono text-xs text-muted">
             {lines.map((l, i) => (
-              <li key={l} className="preloader-line" style={{ animationDelay: `${0.2 + i * 0.32}s` }}>
+              <li key={l} className="preloader-line" style={{ animationDelay: `${0.1 + i * 0.22}s` }}>
                 <span className="text-accent">▸</span> {l}
                 {i === lines.length - 1 ? " ✓" : "…"}
               </li>

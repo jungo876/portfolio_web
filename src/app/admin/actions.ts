@@ -1,13 +1,14 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ZodError } from "zod";
 import { createSession, destroySession, isAdmin, isAdminConfigured, verifyPassword } from "@/lib/auth";
 import { CONTENT_TAG } from "@/lib/content";
 import type { Content } from "@/lib/schema";
 import { seedContent } from "@/lib/seed";
-import { writeContent } from "@/lib/store";
+import { isRateLimited, writeContent } from "@/lib/store";
 
 export type LoginState = { error?: string };
 export type SaveResult = { ok: true; content: Content } | { ok: false; error: string };
@@ -15,6 +16,11 @@ export type SaveResult = { ok: true; content: Content } | { ok: false; error: st
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   if (!isAdminConfigured()) {
     return { error: "ADMIN_PASSWORD is not set on the server." };
+  }
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  if (await isRateLimited(`login:${ip}`, 8, 15 * 60)) {
+    return { error: "Too many attempts. Please wait 15 minutes and try again." };
   }
   const password = String(formData.get("password") ?? "");
   if (!verifyPassword(password)) {

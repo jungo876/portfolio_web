@@ -99,7 +99,15 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                   {p.title}
                   <ArrowUpRight className="size-5 -translate-x-1 text-accent opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                 </h3>
-                <p className="mt-2 flex-1 text-pretty text-muted">{p.summary}</p>
+                <p className="mt-2 text-pretty text-muted">{p.summary}</p>
+                <div className="flex-1">
+                  {p.highlights[0] && (
+                    <p className="mt-3 flex items-start gap-2 text-sm text-fg/80">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                      {p.highlights[0]}
+                    </p>
+                  )}
+                </div>
                 <div className="mt-5 flex items-end justify-between gap-4">
                   <div className="flex flex-wrap gap-1.5">
                     {p.tags.slice(0, 5).map((t) => (

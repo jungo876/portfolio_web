@@ -83,6 +83,35 @@ export async function readContent(): Promise<Content> {
   return result.data;
 }
 
+const memoryHits = new Map<string, { count: number; resetAt: number }>();
+
+/**
+ * Fixed-window rate limiter. Uses Redis when connected (shared across serverless
+ * instances), otherwise an in-memory map. Returns true when the limit is exceeded.
+ */
+export async function isRateLimited(key: string, limit: number, windowSeconds: number) {
+  const redis = getRedis();
+  if (redis) {
+    try {
+      const k = `portfolio:rl:${key}`;
+      const count = await redis.incr(k);
+      if (count === 1) await redis.expire(k, windowSeconds);
+      return count > limit;
+    } catch (err) {
+      console.error("[store] rate limit check failed:", err);
+    }
+  }
+  const now = Date.now();
+  const entry = memoryHits.get(key);
+  if (!entry || entry.resetAt < now) {
+    if (memoryHits.size > 5000) memoryHits.clear();
+    memoryHits.set(key, { count: 1, resetAt: now + windowSeconds * 1000 });
+    return false;
+  }
+  entry.count++;
+  return entry.count > limit;
+}
+
 export async function writeContent(input: unknown): Promise<Content> {
   const content = normalizeContent(input);
   content.updatedAt = new Date().toISOString();

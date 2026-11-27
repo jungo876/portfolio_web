@@ -64,6 +64,16 @@ function StackCard({
               {project.title}
             </h3>
             <p className="mt-5 max-w-md text-pretty text-fg/70">{project.summary}</p>
+            {project.highlights.length > 0 && (
+              <ul className="mt-5 hidden space-y-2 sm:block">
+                {project.highlights.slice(0, 3).map((h) => (
+                  <li key={h} className="flex items-start gap-2.5 text-sm text-fg/85">
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_rgb(var(--accent))]" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div>

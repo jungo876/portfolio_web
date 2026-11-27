@@ -3,18 +3,35 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { Command, Menu, X } from "lucide-react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { Command, FileText, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CommandPalette, type PaletteData } from "./command-palette";
 
-export function Navbar({ brand, mark, palette }: { brand: string; mark: string; palette: PaletteData }) {
+type NavbarProps = { brand: string; mark: string; palette: PaletteData };
+
+/**
+ * The current URL is request-time data, so the part that reads it sits inside <Suspense>.
+ * The fallback is the same navbar with links that work from any page ("/#section").
+ */
+export function Navbar(props: NavbarProps) {
+  return (
+    <Suspense fallback={<NavbarView {...props} onHome={false} />}>
+      <RoutedNavbar {...props} />
+    </Suspense>
+  );
+}
+
+function RoutedNavbar(props: NavbarProps) {
   const pathname = usePathname();
+  return <NavbarView {...props} onHome={pathname === "/"} />;
+}
+
+function NavbarView({ brand, mark, palette, onHome }: NavbarProps & { onHome: boolean }) {
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const onHome = pathname === "/";
 
   // Scroll spy
   useEffect(() => {
@@ -106,6 +123,16 @@ export function Navbar({ brand, mark, palette }: { brand: string; mark: string; 
               <Command className="size-3.5" />
               <span className="hidden sm:inline">Ctrl K</span>
             </button>
+            {palette.resumeUrl && (
+              <a
+                href={palette.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden items-center gap-1.5 rounded-full bg-fg px-4 py-1.5 text-xs font-semibold text-bg transition hover:shadow-[0_0_30px_-6px_rgb(var(--accent))] sm:inline-flex"
+              >
+                <FileText className="size-3.5" /> Résumé
+              </a>
+            )}
             <button
               type="button"
               className="grid size-9 place-items-center rounded-full border border-line md:hidden"
@@ -136,6 +163,17 @@ export function Navbar({ brand, mark, palette }: { brand: string; mark: string; 
                 {s.label}
               </a>
             ))}
+            {palette.resumeUrl && (
+              <a
+                href={palette.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-fg px-4 py-3 text-sm font-semibold text-bg"
+              >
+                <FileText className="size-4" /> Download résumé
+              </a>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

@@ -23,7 +23,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /* ------------------------------------------------------------------ */
 const noop = () => () => {};
 /** Seconds after navigation start when the preloader curtain has lifted (see .preloader in globals.css). */
-export const INTRO_END = 1.9;
+export const INTRO_END = 1.35;
 let introCache: number | null = null;
 
 /** Time left until the intro finishes, measured from page load (not hydration), so they stay in sync. */
