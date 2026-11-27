@@ -1,29 +1,17 @@
 /**
- * Intro screen, shown once per browser session. It's pure CSS (no waiting for JavaScript):
- * an inline script decides before the first paint whether to play it, and the
- * counter, scan line and exit wipe are all keyframe animations in globals.css.
+ * Intro screen, shown once per browser session on a full page load. It's pure CSS:
+ * it stays hidden unless the inline script marks <html data-intro="play"> before the
+ * first paint, and the counter, scan line and exit wipe are keyframes in globals.css.
  */
+import { InlineScript } from "./inline-script";
 
 const INTRO_SCRIPT = `try{var h=document.documentElement,s=sessionStorage;if(s.getItem("intro-seen")){h.dataset.intro="skip"}else{s.setItem("intro-seen","1");h.dataset.intro="play"}}catch(e){document.documentElement.dataset.intro="skip"}`;
-
-function InlineScript({ html }: { html: string }) {
-  return (
-    <script
-      type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-}
 
 export function Preloader({ name }: { name: string }) {
   const lines = ["booting runtime", "compiling projects", "loading achievements", "ready"];
   return (
     <>
       <InlineScript html={INTRO_SCRIPT} />
-      <noscript>
-        <style>{`#preloader{display:none!important}`}</style>
-      </noscript>
       <div id="preloader" aria-hidden className="preloader fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-bg p-6 sm:p-10">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-70" />
         <div className="preloader-scan pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-transparent via-accent/15 to-transparent" />

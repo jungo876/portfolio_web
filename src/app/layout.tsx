@@ -32,6 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-accent={settings.accent}
+      data-scroll-behavior="smooth"
       // The intro script sets data-intro on <html> before React hydrates.
       suppressHydrationWarning
       className={`${inter.variable} ${grotesk.variable} ${jetbrains.variable}`}

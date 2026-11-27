@@ -220,9 +220,12 @@ html.has-cursor [contenteditable="true"] {
   initial-value: 0;
   inherits: false;
 }
-[data-intro="skip"] #preloader,
-[data-intro="done"] #preloader {
+/* Hidden unless the first-load script says to play it (also covers no-JS and client navigation). */
+#preloader {
   display: none;
+}
+[data-intro="play"] #preloader {
+  display: flex;
 }
 .preloader {
   animation: pl-exit 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
