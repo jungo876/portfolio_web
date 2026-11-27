@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* ---------- Accent presets (switch from /admin → Settings) ---------- */
+:root,
+[data-accent="violet"] {
+  --accent: 139 92 246;
+  --accent-2: 34 211 238;
+}
+[data-accent="cyan"] {
+  --accent: 34 211 238;
+  --accent-2: 59 130 246;
+}
+[data-accent="emerald"] {
+  --accent: 16 185 129;
+  --accent-2: 163 230 53;
+}
+[data-accent="rose"] {
+  --accent: 244 63 94;
+  --accent-2: 251 146 60;
+}
+[data-accent="amber"] {
+  --accent: 245 158 11;
+  --accent-2: 239 68 68;
+}
+
+:root {
+  --bg: #05060a;
+  --surface: #0b0d14;
+  --border: rgb(255 255 255 / 0.08);
+  --muted: #8b90a3;
+  --fg: #eceef4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: rgb(var(--accent));
+  --color-accent-2: rgb(var(--accent-2));
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -24px, 0) scale(1.05);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset for anchor jumps. (Not scroll-padding: that would shift every scroll-linked animation.) */
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.35);
+  color: white;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+
+@layer components {
+  .text-gradient {
+    background-image: linear-gradient(110deg, rgb(var(--accent)), rgb(var(--accent-2)) 60%, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+  }
+
+  .noise::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Animated gradient border used on featured cards & buttons */
+  .border-gradient {
+    position: relative;
+    isolation: isolate;
+  }
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--angle, 0deg),
+      rgb(var(--accent) / 0.9),
+      rgb(var(--accent-2) / 0.9),
+      transparent 40%,
+      transparent 60%,
+      rgb(var(--accent) / 0.9)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: spin-angle 6s linear infinite;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background: rgb(255 255 255 / 0.03);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--fg);
+    outline: none;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s,
+      background 0.15s;
+  }
+  .field::placeholder {
+    color: rgb(139 144 163 / 0.6);
+  }
+  .field:focus {
+    border-color: rgb(var(--accent) / 0.7);
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18);
+  }
+}
+
+/* ---------- Smooth scroll: Lenis drives scrolling, so native smooth must be off ---------- */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* ---------- Custom cursor (desktop) ---------- */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* ---------- Intro preloader (pure CSS, plays once per session) ---------- */
+@property --pct {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+[data-intro="skip"] #preloader,
+[data-intro="done"] #preloader {
+  display: none;
+}
+.preloader {
+  animation: pl-exit 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.55s forwards;
+}
+.preloader-count {
+  counter-reset: pct var(--pct);
+  animation: pl-count 1.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.preloader-count::after {
+  content: counter(pct);
+}
+.preloader-bar {
+  transform: scaleX(0);
+  animation: pl-fill 1.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.preloader-scan {
+  animation: pl-scan 1.2s linear infinite;
+}
+.preloader-name {
+  transform: translateY(105%);
+  animation: pl-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+.preloader-line {
+  opacity: 0;
+  animation: pl-line 0.3s ease-out forwards;
+}
+@keyframes pl-count {
+  to {
+    --pct: 100;
+  }
+}
+@keyframes pl-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pl-scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+@keyframes pl-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes pl-line {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pl-exit {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  99% {
+    clip-path: inset(0 0 100% 0);
+    visibility: visible;
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Outlined giant type used by marquees */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
