@@ -1,0 +1,8 @@
+# Never upload local secrets, local-only content or build output when deploying from this computer.
+.env*
+!.env.example
+.next
+node_modules
+data
+public/uploads
+.vercel
