@@ -14,7 +14,7 @@ export function About({ content, index }: { content: Content; index: string }) {
     { value: projects.length, label: "Projects built" },
     { value: achievements.filter((a) => a.status === "achieved").length, label: "Achievements" },
     { value: techCount, label: "Technologies" },
-  ];
+  ].filter((s) => s.value > 0);
   const [lead, ...paras] = profile.bio.split(/\n\s*\n/).filter(Boolean);
 
   return (
@@ -81,10 +81,10 @@ export function About({ content, index }: { content: Content; index: string }) {
 
         <Reveal delay={0.14} className="md:col-span-2" y={50}>
           <SpotlightCard className="h-full p-6">
-            <div className="grid h-full grid-cols-3 gap-2">
+            <div className="grid h-full auto-cols-fr grid-flow-col gap-2">
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col justify-center">
-                  <CountUp value={s.value} suffix="+" className="font-display text-3xl font-bold text-gradient" />
+                  <CountUp value={s.value} className="font-display text-3xl font-bold text-gradient" />
                   <p className="mt-1 text-xs leading-tight text-muted">{s.label}</p>
                 </div>
               ))}

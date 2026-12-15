@@ -94,7 +94,7 @@ export function Journey({ content, index }: { content: Content; index: string })
 
   return (
     <section id="journey" className="relative mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading index={index} label="journey" title="Education & experience" />
+      <SectionHeading index={index} label="journey" title={experience.length === 0 ? "Education" : education.length === 0 ? "Experience" : "Education & experience"} />
       <div className={experience.length && education.length ? "grid gap-14 lg:grid-cols-2" : "max-w-2xl"}>
         {education.length > 0 && (
           <Timeline title="Education" icon={<GraduationCap className="size-5" />} entries={education} />

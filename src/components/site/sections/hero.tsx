@@ -15,7 +15,7 @@ export function Hero({ content }: { content: Content }) {
 
   const json: [string, string][] = [["name", profile.name], ["role", profile.roles[0] ?? "Developer"]];
   if (edu) {
-    json.push(["studying", [edu.degree, edu.field].filter(Boolean).join(" · ")]);
+    if (edu.field) json.push(["studying", [edu.degree, edu.field].filter(Boolean).join(" · ")]);
     json.push(["at", edu.institution]);
   }
   if (profile.location) json.push(["location", profile.location]);
