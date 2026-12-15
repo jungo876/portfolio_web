@@ -185,6 +185,7 @@ export function ProjectsEditor({ value, onChange, uploads }: EditorProps<"projec
           tags: [],
           github: "",
           live: "",
+          liveLabel: "",
           year: String(new Date().getFullYear()),
           status: "completed",
           featured: false,
@@ -218,6 +219,7 @@ export function ProjectsEditor({ value, onChange, uploads }: EditorProps<"projec
             <Grid>
               <TextField label="GitHub URL" type="url" value={p.github} onChange={(v) => patch({ github: v })} placeholder="https://github.com/…" />
               <TextField label="Live demo URL" type="url" value={p.live} onChange={(v) => patch({ live: v })} placeholder="https://…" />
+              <TextField label="Demo button text" value={p.liveLabel} onChange={(v) => patch({ liveLabel: v })} placeholder="Live demo" />
             </Grid>
             <Grid>
               <TextField label="Year" value={p.year} onChange={(v) => patch({ year: v })} placeholder="2026" />

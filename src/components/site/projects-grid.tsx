@@ -133,7 +133,8 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                         href={p.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Live demo"
+                        aria-label={p.liveLabel || "Live demo"}
+                        title={p.liveLabel || "Live demo"}
                         className="grid size-9 place-items-center rounded-full border border-line text-muted transition hover:border-white/25 hover:text-fg"
                       >
                         <ArrowUpRight className="size-4" />

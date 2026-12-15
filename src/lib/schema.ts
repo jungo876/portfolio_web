@@ -90,6 +90,8 @@ export const ProjectSchema = z.object({
   tags: z.array(z.string().trim().max(40)).max(20).default([]),
   github: url(500),
   live: url(500),
+  /** Button text for `live`, e.g. "Watch demo" when it opens a recording. Empty means "Live demo". */
+  liveLabel: str(24),
   year: str(10),
   status: z.enum(["completed", "in-progress", "planned"]).default("completed"),
   featured: z.boolean().default(false),

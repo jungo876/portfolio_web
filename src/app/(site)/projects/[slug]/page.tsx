@@ -72,7 +72,7 @@ async function ProjectDetail({ params }: { params: PageProps<"/projects/[slug]">
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-bg transition hover:shadow-[0_0_40px_-6px_rgb(var(--accent))]"
             >
-              Live demo <ArrowUpRight className="size-4" />
+              {project.liveLabel || "Live demo"} <ArrowUpRight className="size-4" />
             </a>
           )}
           {project.github && (

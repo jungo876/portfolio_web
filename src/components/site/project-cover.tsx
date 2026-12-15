@@ -22,7 +22,7 @@ export function ProjectCover({
           src={image}
           alt={title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full origin-left object-cover object-left transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-linear-to-t from-bg/70 via-transparent to-transparent" />
       </div>
