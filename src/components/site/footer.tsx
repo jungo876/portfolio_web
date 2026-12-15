@@ -1,23 +1,20 @@
 import Link from "next/link";
-import { Lock } from "lucide-react";
+
+const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{children}</a>
+);
 
 export function Footer({ name }: { name: string }) {
   return (
-    <footer className="relative border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-muted sm:flex-row">
+    <footer className="bg-ink text-white/75">
+      <div className="wrap flex flex-col justify-between gap-6 py-10 text-sm leading-relaxed md:flex-row">
         <p>
-          © {name}. Designed &amp; built with <span className="text-fg/80">Next.js</span>,{" "}
-          <span className="text-fg/80">TypeScript</span> &amp; <span className="text-fg/80">Tailwind</span>.
+          {name} <Link href="/admin" className="ml-3 underline underline-offset-2">Admin</Link>
         </p>
-        <div className="flex items-center gap-4">
-          <span className="hidden font-mono text-xs sm:inline">
-            Press <kbd className="rounded border border-line px-1.5 py-0.5">Ctrl</kbd> +{" "}
-            <kbd className="rounded border border-line px-1.5 py-0.5">K</kbd>
-          </span>
-          <Link href="/admin" aria-label="Admin" className="transition hover:text-fg">
-            <Lock className="size-4" />
-          </Link>
-        </div>
+        <p className="max-w-[70ch]">
+          Photos, cut out and combined: Starship in flight by <A href="https://commons.wikimedia.org/wiki/File:SpaceX_Starship_during_IFT-5.jpg">Steve Jurvetson</A> (<A href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</A>); sky, shore and smoke by{" "}
+          <A href="https://commons.wikimedia.org/wiki/File:Starship_lifted_off_from_Starbase_during_flight_test_11.jpg">Shujianyang</A> (<A href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</A>, as are the edited versions); launch from orbit by NASA/Don Pettit. Not affiliated with SpaceX or NASA.
+        </p>
       </div>
     </footer>
   );

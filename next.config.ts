@@ -4,7 +4,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000" },
 ];
 
@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Content saved locally (data/content.json) must ship with the serverless functions.
   outputFileTracingIncludes: {
-    "/**": ["./data/**/*"],
+    "/**": ["./data/**/*", "./public/launch/og.jpg"],
   },
   experimental: {
     serverActions: {

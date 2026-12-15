@@ -1,41 +1,20 @@
 import { getContent } from "@/lib/content";
 import { visibleSections } from "@/lib/sections";
-import { initials } from "@/lib/utils";
-import { Cursor } from "@/components/site/cursor";
-import { CursorGlow, ScrollProgress } from "@/components/site/effects";
 import { Footer } from "@/components/site/footer";
-import { Navbar } from "@/components/site/navbar";
-import { Preloader } from "@/components/site/preloader";
-import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { Nav } from "@/components/site/nav";
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const content = await getContent();
-  const { profile, projects, socials } = content;
-  const brand = profile.name.split(" ")[0] || initials(profile.name);
-
-  const palette = {
-    sections: visibleSections(content).map((s) => ({ id: s.id, label: s.label })),
-    projects: projects.map((p) => ({ slug: p.slug, title: p.title, summary: p.summary })),
-    socials: socials.filter((s) => s.url).map((s) => ({ platform: s.platform, url: s.url })),
-    email: profile.email,
-    resumeUrl: profile.resumeUrl,
-  };
+  const { profile } = content;
+  const links = visibleSections(content).filter((s) => ["projects", "about", "contact"].includes(s.id));
+  const order = ["projects", "about", "contact"];
+  links.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
   return (
-    <div className="noise relative min-h-dvh overflow-x-clip">
-      <a
-        href="#main"
-        className="sr-only fixed top-4 left-4 z-[110] rounded-full bg-fg px-4 py-2 text-sm font-semibold text-bg focus:not-sr-only"
-      >
-        Skip to content
-      </a>
-      <Preloader name={brand} />
-      <SmoothScroll />
-      <ScrollProgress />
-      <CursorGlow />
-      <Cursor />
-      <Navbar brand={brand} mark={initials(profile.name)} palette={palette} />
-      <main id="main" className="relative z-10">{children}</main>
+    <div className="site">
+      <a href="#main" className="sr-only z-50 rounded bg-ink px-4 py-2 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3">Skip to content</a>
+      <Nav name={profile.name} sections={links.map((s) => ({ id: s.id, label: s.label }))} resumeUrl={profile.resumeUrl} />
+      <main id="main">{children}</main>
       <Footer name={profile.name} />
     </div>
   );

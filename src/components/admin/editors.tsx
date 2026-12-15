@@ -4,10 +4,8 @@ import { useRef } from "react";
 import { Download, RotateCcw, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
-  ACCENTS,
   ACHIEVEMENT_CATEGORIES,
   SOCIAL_PLATFORMS,
-  type Accent,
   type Achievement,
   type Content,
   type Education,
@@ -17,7 +15,7 @@ import {
   type Social,
 } from "@/lib/schema";
 import { SECTIONS } from "@/lib/site";
-import { cn, formatDate, formatRange, newId, slugify } from "@/lib/utils";
+import { formatDate, formatRange, newId, slugify } from "@/lib/utils";
 import { PLATFORM_LABELS } from "@/components/site/social-icon";
 import { Card, Grid, ListEditor, Panel, Select, TagInput, TextArea, TextField, Toggle, UploadField } from "./fields";
 
@@ -36,7 +34,7 @@ export function ProfileEditor({ value: p, onChange, uploads }: EditorProps<"prof
         </Grid>
         <TagInput
           label="Roles"
-          hint="Typed out one by one in the hero"
+          hint="The first one is used in the page title"
           value={p.roles}
           onChange={(v) => set("roles", v)}
           placeholder="Full-Stack Developer, ML Engineer…"
@@ -44,7 +42,7 @@ export function ProfileEditor({ value: p, onChange, uploads }: EditorProps<"prof
         <TextArea label="Tagline" rows={2} value={p.tagline} onChange={(v) => set("tagline", v)} placeholder="One or two sentences about what you do." />
         <TextArea
           label="Bio"
-          hint="The first paragraph lights up on scroll. Blank line = new paragraph."
+          hint="The first paragraph is shown larger. Blank line = new paragraph."
           rows={7}
           value={p.bio}
           onChange={(v) => set("bio", v)}
@@ -68,14 +66,14 @@ export function ProfileEditor({ value: p, onChange, uploads }: EditorProps<"prof
 
       <Card className="space-y-4">
         <Toggle
-          label="Show “available” badge"
-          hint="The pulsing green badge at the top of the hero"
+          label="Show that you're available"
+          hint="Shown at the top of the page and above your email"
           checked={p.available}
           onChange={(v) => set("available", v)}
         />
         {p.available && (
           <TextField
-            label="Badge text"
+            label="Availability text"
             value={p.availabilityText}
             onChange={(v) => set("availabilityText", v)}
             placeholder="Open to internships"
@@ -89,7 +87,7 @@ export function ProfileEditor({ value: p, onChange, uploads }: EditorProps<"prof
 /* ---------------- Socials ---------------- */
 export function SocialsEditor({ value, onChange }: EditorProps<"socials">) {
   return (
-    <Panel title="Social links" description="Shown as icons in the hero, the contact section and the Ctrl+K palette.">
+    <Panel title="Social links" description="Shown at the top of the page and in the contact section.">
       <ListEditor<Social>
         items={value}
         onChange={onChange}
@@ -169,7 +167,7 @@ export function ProjectsEditor({ value, onChange, uploads }: EditorProps<"projec
   return (
     <Panel
       title="Projects"
-      description="Featured projects get the full-screen stacking cards; the rest appear in a filterable grid. Use the arrows to reorder."
+      description="Featured projects get a full-width panel; the rest appear below in two columns. Use the arrows to reorder."
     >
       <ListEditor<Project>
         items={value}
@@ -213,7 +211,7 @@ export function ProjectsEditor({ value, onChange, uploads }: EditorProps<"projec
               value={p.description}
               onChange={(v) => patch({ description: v })}
             />
-            <UploadField label="Cover image" hint="16:9 works best — leave empty for generated art" value={p.image} onChange={(v) => patch({ image: v })} uploads={uploads} />
+            <UploadField label="Cover image" hint="Landscape, about 16:10" value={p.image} onChange={(v) => patch({ image: v })} uploads={uploads} />
             <TagInput label="Tech / tags" value={p.tags} onChange={(v) => patch({ tags: v })} placeholder="Next.js, Python…" />
             <TagInput label="Highlights" hint="Bullet points on the project page" value={p.highlights} onChange={(v) => patch({ highlights: v })} placeholder="Reduced load time by 40%" />
             <Grid>
@@ -234,7 +232,7 @@ export function ProjectsEditor({ value, onChange, uploads }: EditorProps<"projec
                 onChange={(v) => patch({ status: v })}
               />
             </Grid>
-            <Toggle label="Featured" hint="Gets a full-screen stacking card (up to 5)" checked={p.featured} onChange={(v) => patch({ featured: v })} />
+            <Toggle label="Featured" hint="Gets a full-width panel (up to 5)" checked={p.featured} onChange={(v) => patch({ featured: v })} />
           </>
         )}
       />
@@ -245,7 +243,7 @@ export function ProjectsEditor({ value, onChange, uploads }: EditorProps<"projec
 /* ---------------- Skills ---------------- */
 export function SkillsEditor({ value, onChange }: EditorProps<"skills">) {
   return (
-    <Panel title="Skills" description="Group your skills. Every skill also scrolls by in the marquee.">
+    <Panel title="Skills" description="Group your skills.">
       <ListEditor<SkillGroup>
         items={value}
         onChange={onChange}
@@ -360,13 +358,6 @@ export function AchievementsEditor({ value, onChange }: EditorProps<"achievement
 }
 
 /* ---------------- Settings ---------------- */
-const ACCENT_SWATCH: Record<Accent, string> = {
-  violet: "from-[#8b5cf6] to-[#22d3ee]",
-  cyan: "from-[#22d3ee] to-[#3b82f6]",
-  emerald: "from-[#10b981] to-[#a3e635]",
-  rose: "from-[#f43f5e] to-[#fb923c]",
-  amber: "from-[#f59e0b] to-[#ef4444]",
-};
 
 export function SettingsEditor({
   value: s,
@@ -393,27 +384,7 @@ export function SettingsEditor({
   }
 
   return (
-    <Panel title="Settings" description="Theme, SEO and which sections appear on the site.">
-      <Card className="space-y-4">
-        <p className="text-sm font-medium">Accent colour</p>
-        <div className="flex flex-wrap gap-3">
-          {ACCENTS.map((a) => (
-            <button
-              key={a}
-              type="button"
-              onClick={() => onChange({ ...s, accent: a })}
-              className={cn(
-                "flex items-center gap-2 rounded-xl border px-3 py-2 text-sm capitalize transition",
-                s.accent === a ? "border-white/40 bg-white/5" : "border-line hover:border-white/20",
-              )}
-            >
-              <span className={cn("size-5 rounded-full bg-linear-to-br", ACCENT_SWATCH[a])} />
-              {a}
-            </button>
-          ))}
-        </div>
-      </Card>
-
+    <Panel title="Settings" description="SEO and which sections appear on the site.">
       <Card className="space-y-4">
         <p className="text-sm font-medium">SEO (Google & link previews)</p>
         <TextField label="Site title" hint="Defaults to “Name — Role”" value={s.siteTitle} onChange={(v) => onChange({ ...s, siteTitle: v })} />

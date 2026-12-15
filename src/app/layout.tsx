@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Anek_Latin } from "next/font/google";
 import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
+const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"], axes: ["wdth"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile, settings } = await getContent();
@@ -22,8 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#05060a",
-  colorScheme: "dark",
+  themeColor: "#9ccbd3",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,11 +30,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-accent={settings.accent}
       data-scroll-behavior="smooth"
-      // The intro script sets data-intro on <html> before React hydrates.
-      suppressHydrationWarning
-      className={`${inter.variable} ${grotesk.variable} ${jetbrains.variable}`}
+      className={anek.variable}
     >
-      <body className="min-h-dvh bg-bg font-sans text-fg antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
 }
